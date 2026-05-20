@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40K Shooting Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <h1>Warhammer 40K Shooting Calculator</h1>
+        <p class="subtitle">10th Edition &mdash; In the Grim Darkness of the Far Future</p>
+
+        <div class="layout">
+            <!-- SHOOTERS PANEL -->
+            <div class="shooters-panel">
+                <div class="panel-header">
+                    <h2>Shooters</h2>
+                    <button class="btn-add" onclick="addShooter()">+ Add Weapon</button>
+                </div>
+                <div id="shootersList"></div>
+            </div>
+
+            <!-- TARGET PANEL -->
+            <div class="target-panel">
+                <h2>Target</h2>
+                <div class="section">
+                    <div class="input-group">
+                        <label for="toughness">Toughness (T)</label>
+                        <input type="number" id="toughness" value="4" min="1" max="20">
+                    </div>
+                    <div class="input-group">
+                        <label for="save">Armor Save</label>
+                        <select id="save">
+                            <option value="2">2+</option>
+                            <option value="3" selected>3+</option>
+                            <option value="4">4+</option>
+                            <option value="5">5+</option>
+                            <option value="6">6+</option>
+                            <option value="7">None</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="invuln">Invulnerable Save</label>
+                        <select id="invuln">
+                            <option value="0" selected>None</option>
+                            <option value="2">2++</option>
+                            <option value="3">3++</option>
+                            <option value="4">4++</option>
+                            <option value="5">5++</option>
+                            <option value="6">6++</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="fnp">Feel No Pain</label>
+                        <select id="fnp">
+                            <option value="0" selected>None</option>
+                            <option value="4">4+++</option>
+                            <option value="5">5+++</option>
+                            <option value="6">6+++</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="wounds">Wounds per Model</label>
+                        <input type="number" id="wounds" value="2" min="1" max="30">
+                    </div>
+                    <div class="input-group">
+                        <label for="modelCount">Models in Target Unit</label>
+                        <input type="number" id="modelCount" value="10" min="1" max="30">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-calculate" onclick="calculateAll()">Calculate All</button>
+
+        <!-- RESULTS -->
+        <div class="results" id="results">
+            <h2>Combined Results</h2>
+            <div class="result-grid" id="combinedResults"></div>
+        </div>
+
+        <!-- PER-SHOOTER RESULTS -->
+        <div id="shooterResults"></div>
+
+        <!-- CALCULATION LOG -->
+        <div class="log-section" id="logSection">
+            <h2>Calculation Log</h2>
+            <div class="log-content" id="logContent"></div>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
